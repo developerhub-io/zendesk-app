@@ -1,0 +1,135 @@
+/*
+ * Deliberately dependency-free. Zendesk Garden would pull a build step into an
+ * app that is otherwise three static files; these rules just track Garden's
+ * type scale and greys closely enough to sit in the sidebar without looking
+ * foreign.
+ */
+
+:root {
+  --dh-text: #2f3941;
+  --dh-muted: #68737d;
+  --dh-border: #d8dcde;
+  --dh-accent: #1f73b7;
+  --dh-accent-dark: #144a75;
+  --dh-error: #cc3340;
+  --dh-highlight: #fff7d6;
+  --dh-surface: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 12px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--dh-text);
+  background: transparent;
+}
+
+.search-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--dh-muted);
+}
+
+.search-input {
+  width: 100%;
+  padding: 8px 10px;
+  font: inherit;
+  color: inherit;
+  background: var(--dh-surface);
+  border: 1px solid var(--dh-border);
+  border-radius: 4px;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--dh-accent);
+  box-shadow: 0 0 0 3px rgba(31, 115, 183, 0.2);
+}
+
+.state {
+  margin: 12px 2px 0;
+  color: var(--dh-muted);
+}
+
+.state-error {
+  color: var(--dh-error);
+}
+
+.results {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.result {
+  padding: 10px 0;
+  border-top: 1px solid var(--dh-border);
+}
+
+.result:first-child {
+  border-top: none;
+}
+
+.result-title {
+  display: block;
+  font-weight: 600;
+  color: var(--dh-accent);
+  text-decoration: none;
+}
+
+.result-title:hover,
+.result-title:focus {
+  color: var(--dh-accent-dark);
+  text-decoration: underline;
+}
+
+.result-meta {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--dh-muted);
+}
+
+.result-snippet {
+  margin: 4px 0 0;
+  color: var(--dh-text);
+  /* Snippets vary wildly in length; three lines keeps the list scannable. */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.result-snippet em {
+  font-style: normal;
+  background: var(--dh-highlight);
+}
+
+.result-insert {
+  margin-top: 8px;
+  padding: 5px 10px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--dh-accent);
+  background: var(--dh-surface);
+  border: 1px solid var(--dh-border);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.result-insert:hover {
+  border-color: var(--dh-accent);
+}
+
+.result-insert:focus-visible {
+  outline: none;
+  border-color: var(--dh-accent);
+  box-shadow: 0 0 0 3px rgba(31, 115, 183, 0.2);
+}

@@ -1,0 +1,16 @@
+{
+  "name": "developerhub-zendesk-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zendesk Support sidebar app for searching DeveloperHub documentation and inserting doc links into ticket replies.",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "start": "zcli apps:server .",
+    "validate": "zcli apps:validate .",
+    "package": "zcli apps:package .",
+    "deploy": "zcli apps:create ."
+  },
+  "devDependencies": {
+    "@zendesk/zcli": "^1.0.0"
+  }
+}

@@ -1,0 +1,13 @@
+README.md
+SETUP.md
+package.json
+package-lock.json
+tests
+tests/**
+node_modules
+node_modules/**
+tmp
+tmp/**
+.git
+.gitignore
+zcli.apps.config.json

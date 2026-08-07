@@ -1,0 +1,49 @@
+{
+  "name": "DeveloperHub Docs",
+  "author": {
+    "name": "DeveloperHub",
+    "email": "support@developerhub.io",
+    "url": "https://www.developerhub.io"
+  },
+  "defaultLocale": "en",
+  "private": true,
+  "singleInstall": true,
+  "version": "1.0.0",
+  "frameworkVersion": "2.0",
+  "domainWhitelist": [
+    "api.developerhub.io"
+  ],
+  "location": {
+    "support": {
+      "ticket_sidebar": {
+        "url": "assets/iframe.html",
+        "flexible": true
+      }
+    }
+  },
+  "parameters": [
+    {
+      "name": "api_key",
+      "type": "password",
+      "required": true,
+      "secure": true
+    },
+    {
+      "name": "version_slug",
+      "type": "text",
+      "required": false,
+      "default": "latest"
+    },
+    {
+      "name": "link_format",
+      "type": "dropdown",
+      "required": true,
+      "default": "rich",
+      "options": [
+        { "name": "Rich link", "value": "rich" },
+        { "name": "Markdown link", "value": "markdown" },
+        { "name": "Plain URL", "value": "url" }
+      ]
+    }
+  ]
+}

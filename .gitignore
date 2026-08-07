@@ -1,0 +1,5 @@
+node_modules/
+tmp/
+*.zip
+.zcli-cache/
+.DS_Store

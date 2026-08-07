@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DeveloperHub Docs</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="app">
+    <label class="search-label" for="query">Search the documentation</label>
+    <input
+      id="query"
+      class="search-input"
+      type="search"
+      autocomplete="off"
+      placeholder="e.g. password reset"
+      aria-describedby="hint">
+
+    <p id="hint" class="state">Type at least two characters to search.</p>
+    <p id="loading" class="state" hidden>Searching…</p>
+    <p id="empty" class="state" hidden>No matching pages found.</p>
+    <p id="error" class="state state-error" role="alert" hidden></p>
+
+    <ul id="results" class="results" hidden></ul>
+  </div>
+
+  <script src="https://static.zdassets.com/zendesk_app_framework_sdk/2.0/zaf_sdk.min.js"></script>
+  <script src="search.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
