@@ -11,3 +11,5 @@ tmp/**
 .git
 .gitignore
 zcli.apps.config.json
+tools
+tools/**
