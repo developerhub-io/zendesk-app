@@ -73,14 +73,75 @@ test('buildBreadcrumb keeps section and page when they differ', () => {
   assert.strictEqual(crumb, 'Guides › Authentication');
 });
 
-test('buildSnippet escapes doc content but keeps highlight emphasis', () => {
+/**
+ * Verbatim shape of a real /api/v1/search hit: the engine wraps matched terms
+ * in <span class="search-highlight">, not <em>. Assuming <em> is what shipped
+ * first, and the spans rendered as visible literal text in the sidebar.
+ */
+test('buildSnippet converts the API search-highlight span into a mark', () => {
   const snippet = dh.buildSnippet({
-    highlighted: { content: { value: 'Use <em>curl</em> with <script>alert(1)</script>' } }
+    highlighted: {
+      content: {
+        value:
+          'You can personalise your <span class="search-highlight">API</span> references.',
+        matchLevel: 'full'
+      }
+    }
+  });
+  assert.strictEqual(snippet, 'You can personalise your <mark>API</mark> references.');
+});
+
+test('buildSnippet handles several highlights in one snippet', () => {
+  const snippet = dh.buildSnippet({
+    highlighted: {
+      content: {
+        value:
+          'Usage <span class="search-highlight">Password</span> | leak the <span class="search-highlight">password</span>.'
+      }
+    }
+  });
+  assert.strictEqual(snippet, 'Usage <mark>Password</mark> | leak the <mark>password</mark>.');
+});
+
+test('buildSnippet leaves any other markup inert', () => {
+  const snippet = dh.buildSnippet({
+    highlighted: {
+      content: {
+        value:
+          '<span class="search-highlight">ok</span> <script>alert(1)</script> <img src=x onerror=y>'
+      }
+    }
   });
   assert.strictEqual(
     snippet,
-    'Use <em>curl</em> with &lt;script&gt;alert(1)&lt;/script&gt;'
+    '<mark>ok</mark> &lt;script&gt;alert(1)&lt;/script&gt; &lt;img src=x onerror=y&gt;'
   );
+});
+
+test('buildSnippet refuses a crafted span carrying extra attributes', () => {
+  const snippet = dh.buildSnippet({
+    content: '<span class="search-highlight" style="font-size:99px">huge</span>'
+  });
+  // Nothing is converted, and crucially no orphan </mark> is left behind either.
+  assert.strictEqual(snippet.match(/<[^>]*>/g), null, 'no live tags at all');
+  assert.ok(snippet.includes('&lt;span'), 'the span stays inert escaped text');
+});
+
+test('buildSnippet emits only mark tags, whatever the content contains', () => {
+  const snippet = dh.buildSnippet({
+    highlighted: {
+      content: {
+        value:
+          '<span class="search-highlight">a</span></span><b>x</b><span onclick="e()">y</span>'
+      }
+    }
+  });
+  const tags = snippet.match(/<[^>]*>/g) || [];
+  assert.deepStrictEqual([...new Set(tags)].sort(), ['</mark>', '<mark>']);
+});
+
+test('buildSnippet also treats em as a highlight', () => {
+  assert.strictEqual(dh.buildSnippet({ content: 'Use <em>curl</em>' }), 'Use <mark>curl</mark>');
 });
 
 test('buildSnippet falls back to raw content and collapses whitespace', () => {

@@ -107,9 +107,11 @@ body {
   overflow: hidden;
 }
 
-.result-snippet em {
-  font-style: normal;
+.result-snippet mark {
   background: var(--dh-highlight);
+  color: inherit;
+  border-radius: 2px;
+  padding: 0 1px;
 }
 
 .result-insert {

@@ -3,3 +3,4 @@ tmp/
 *.zip
 .zcli-cache/
 .DS_Store
+zcli.apps.config.json

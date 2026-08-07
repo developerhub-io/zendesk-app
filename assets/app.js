@@ -79,7 +79,8 @@
       if (result.snippetHtml) {
         var snippet = document.createElement('p');
         snippet.className = 'result-snippet';
-        // Built by buildSnippet(), which escapes everything and re-allows <em>.
+        // Built by buildSnippet(), which escapes everything and then re-allows
+        // only <mark>, so doc content cannot inject markup here.
         snippet.innerHTML = result.snippetHtml;
         item.appendChild(snippet);
       }

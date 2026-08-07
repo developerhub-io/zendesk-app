@@ -71,10 +71,16 @@
   }
 
   /**
-   * Build the snippet shown under a result. `highlighted` mirrors the search
-   * engine's `_snippetResult` and wraps matches in <em>; everything is escaped
-   * first and only <em> is restored, so doc content can never inject markup into
-   * the sidebar.
+   * Build the snippet shown under a result.
+   *
+   * `highlighted` mirrors the search engine's `_snippetResult`, which wraps
+   * matched terms in `<span class="search-highlight">`. Everything is escaped
+   * first and then only that one known wrapper is turned back into a <mark>, so
+   * doc content can never inject markup into the sidebar: an attribute, a
+   * <script>, or any other tag stays inert escaped text.
+   *
+   * <em> is mapped to <mark> as well. Nothing emits it today, but it is the
+   * conventional highlight tag and costs one branch to tolerate.
    */
   function buildSnippet(hit) {
     var raw = '';
@@ -92,7 +98,23 @@
       raw = (hit && hit.content) || '';
     }
     var collapsed = String(raw).replace(/\s+/g, ' ').trim();
-    return escapeHtml(collapsed).replace(/&lt;em&gt;/g, '<em>').replace(/&lt;\/em&gt;/g, '</em>');
+    // Balance the conversion: a </span> only becomes </mark> if an opener was
+    // actually converted, so a crafted span the opener rule rightly refused
+    // cannot leave a stray closing tag behind.
+    var open = 0;
+    return escapeHtml(collapsed)
+      .replace(/&lt;span class=(?:&quot;|&#39;)search-highlight(?:&quot;|&#39;)&gt;/g, function () {
+        open++;
+        return '<mark>';
+      })
+      .replace(/&lt;\/span&gt;/g, function (escaped) {
+        if (open === 0) {
+          return escaped;
+        }
+        open--;
+        return '</mark>';
+      })
+      .replace(/&lt;(\/?)em&gt;/g, '<$1mark>');
   }
 
   /**
