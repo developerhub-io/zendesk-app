@@ -13,3 +13,4 @@ tmp/**
 zcli.apps.config.json
 tools
 tools/**
+MARKETPLACE.md

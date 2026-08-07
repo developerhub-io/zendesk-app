@@ -18,7 +18,6 @@ You will need:
   published content only. Drafts and unpublished versions never appear.
 * **A DeveloperHub plan that includes the search API.** If you are not sure,
   contact support@developerhub.io before you begin.
-* **The app package** (`developerhub-docs.zip`), supplied by DeveloperHub.
 
 ---
 
@@ -38,9 +37,9 @@ should see.
    key limited to search cannot change or read anything else in your project.
 6. Save the key, then copy it. Keep it somewhere safe until Step 3.
 
-> **One project per installation.** The app searches a single project. If your
-> agents need to search several projects, contact DeveloperHub so we can advise
-> on the best arrangement.
+> **One project per installation.** The app searches a single project, and the
+> key decides which one. To cover several projects, install the app once per
+> project, each with its own key. Step 2 covers this.
 
 ---
 
@@ -48,19 +47,24 @@ should see.
 
 1. In Zendesk, open **Admin Center**.
 2. Go to **Apps and integrations** > **Apps** > **Zendesk Support apps**.
-3. Select **Upload private app** in the top right.
+3. Select **Marketplace** and search for **DeveloperHub Docs**.
+4. Open the listing and select **Install**.
+5. Choose the Zendesk account to install it into, if you are prompted.
 
-   If you do not see this option, your account may not permit private apps.
-   Contact Zendesk support to have it enabled.
-4. Enter an app name, for example `DeveloperHub Docs`.
-5. Choose the `developerhub-docs.zip` file supplied by DeveloperHub.
-6. Select **Upload**, then confirm when Zendesk asks you to.
+Zendesk takes you to the settings form as soon as the install finishes. Continue
+to Step 3.
+
+> **Installing more than once.** The app searches one DeveloperHub project per
+> installation. If your agents support several products with separate
+> documentation, install the app once per project and give each installation its
+> own API key. Name each one clearly, since agents see all of them in the
+> sidebar.
 
 ---
 
 ## Step 3: Configure the app
 
-Zendesk shows the settings form immediately after upload. You can return to it
+Zendesk shows the settings form immediately after installing. You can return to it
 later from **Admin Center** > **Apps and integrations** > **Apps** > **Zendesk
 Support apps**, then the app's **Settings**.
 

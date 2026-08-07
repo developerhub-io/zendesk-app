@@ -6,8 +6,7 @@
     "url": "https://www.developerhub.io"
   },
   "defaultLocale": "en",
-  "private": true,
-  "singleInstall": true,
+  "private": false,
   "version": "1.0.0",
   "frameworkVersion": "2.0",
   "domainWhitelist": [
