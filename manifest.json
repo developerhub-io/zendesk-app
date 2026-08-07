@@ -23,7 +23,7 @@
   "parameters": [
     {
       "name": "api_key",
-      "type": "password",
+      "type": "text",
       "required": true,
       "secure": true
     },
@@ -35,14 +35,9 @@
     },
     {
       "name": "link_format",
-      "type": "dropdown",
-      "required": true,
-      "default": "rich",
-      "options": [
-        { "name": "Rich link", "value": "rich" },
-        { "name": "Markdown link", "value": "markdown" },
-        { "name": "Plain URL", "value": "url" }
-      ]
+      "type": "text",
+      "required": false,
+      "default": "rich"
     }
   ]
 }

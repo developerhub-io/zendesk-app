@@ -15,7 +15,7 @@
       },
       "link_format": {
         "label": "Link format",
-        "helpText": "How an inserted link is written into the reply. \"Rich link\" inserts a clickable hyperlink and suits the rich text editor. \"Markdown link\" suits agents working in Markdown. \"Plain URL\" inserts the bare address."
+        "helpText": "How an inserted link is written into the reply. Enter \"rich\" for a clickable hyperlink, which suits the rich text editor and is the right choice for most teams; \"markdown\" for agents who write replies in Markdown; or \"url\" for the bare web address. Anything else is treated as \"rich\"."
       }
     }
   }
