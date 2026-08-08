@@ -14,3 +14,4 @@ zcli.apps.config.json
 tools
 tools/**
 MARKETPLACE.md
+README.internal.md

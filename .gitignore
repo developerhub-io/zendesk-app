@@ -5,3 +5,4 @@ tmp/
 .DS_Store
 zcli.apps.config.json
 MARKETPLACE.md
+README.internal.md
