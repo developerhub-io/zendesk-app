@@ -2,8 +2,8 @@
  * Pure helpers for the DeveloperHub Zendesk app.
  *
  * Everything in here is free of ZAF and DOM dependencies so it can be unit
- * tested under `node --test` (see tests/search.test.js). The ZAF glue lives in
- * app.js and calls into this module.
+ * tested under `node --test` (see the suite in tests/). The ZAF glue lives in
+ * the app module and calls into this one.
  *
  * The shape this module consumes is the response of
  * `GET https://api.developerhub.io/api/v1/search`, which looks like:

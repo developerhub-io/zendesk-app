@@ -25,7 +25,8 @@
       "name": "api_key",
       "type": "text",
       "required": true,
-      "secure": true
+      "secure": true,
+      "scopes": ["header"]
     },
     {
       "name": "version_slug",

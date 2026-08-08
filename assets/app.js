@@ -1,7 +1,7 @@
 /**
  * ZAF glue for the DeveloperHub Docs ticket sidebar app.
  *
- * Responsibilities kept here (everything else lives in search.js):
+ * Responsibilities kept here (everything else lives in the search helpers):
  *   - talking to ZAF: settings, resize, comment insertion, toasts
  *   - calling the DeveloperHub search API through the Zendesk proxy
  *   - rendering and event wiring
@@ -207,5 +207,15 @@
     bindEvents();
     setState('hint');
     els.input.focus();
+  });
+
+  // ZAF destroys the app when the agent closes the ticket tab. A debounce timer
+  // outliving that would fire search() into a torn-down iframe, and an in-flight
+  // response would try to render into detached nodes. Cancel both: clearing the
+  // timer stops the former, and bumping the request id makes any late response
+  // fail its own staleness check and return without touching the DOM.
+  client.on('app.willDestroy', function () {
+    window.clearTimeout(debounceTimer);
+    activeRequestId++;
   });
 })();
