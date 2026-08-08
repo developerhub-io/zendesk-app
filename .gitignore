@@ -4,3 +4,4 @@ tmp/
 .zcli-cache/
 .DS_Store
 zcli.apps.config.json
+MARKETPLACE.md
