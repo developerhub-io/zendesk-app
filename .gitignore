@@ -6,3 +6,4 @@ tmp/
 zcli.apps.config.json
 MARKETPLACE.md
 README.internal.md
+.idea/
